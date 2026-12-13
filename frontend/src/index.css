@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+/*
+ * Palette: cool paper, ink, pine, and one highlighter yellow.
+ * Yellow is reserved for evidence: citation chips and cited passages. Nothing else uses it.
+ * Interface text is Public Sans; text that comes from a document is set in Source Serif.
+ */
+@theme inline {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-pine: var(--pine);
+  --color-pine-strong: var(--pine-strong);
+  --color-pine-soft: var(--pine-soft);
+  --color-on-pine: var(--on-pine);
+  --color-mark: var(--mark);
+  --color-mark-strong: var(--mark-strong);
+  --color-on-mark: var(--on-mark);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f4f6f5;
+  --surface: #ffffff;
+  --sunken: #e9edeb;
+  --ink: #17211e;
+  --muted: #53625d;
+  --line: #d3dbd7;
+  --pine: #1c5a4c;
+  --pine-strong: #13443a;
+  --pine-soft: #dcebe6;
+  --on-pine: #ffffff;
+  --mark: #fff0b3;
+  --mark-strong: #ffd95a;
+  --on-mark: #3a2f00;
+  --warn: #7a4a00;
+  --warn-soft: #fbe9cc;
+  --danger: #a3261d;
+  --danger-soft: #fae0dd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #101614;
+    --surface: #18201d;
+    --sunken: #222c28;
+    --ink: #e6ecea;
+    --muted: #a0afa9;
+    --line: #33403b;
+    --pine: #74c4af;
+    --pine-strong: #93d8c5;
+    --pine-soft: #1f3a33;
+    --on-pine: #0b1f1a;
+    --mark: #4a3f12;
+    --mark-strong: #e3bd3f;
+    --on-mark: #fff3c4;
+    --warn: #f0c070;
+    --warn-soft: #3d2f15;
+    --danger: #f2a199;
+    --danger-soft: #45211d;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(10 20 17 / 0.5);
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink placeholder:text-muted sm:text-sm;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .document-text {
+    @apply whitespace-pre-wrap break-words font-serif text-[0.9375rem] leading-relaxed;
+  }
+  .answer {
+    @apply space-y-3 break-words leading-relaxed;
+  }
+  .answer :is(ul, ol) {
+    @apply space-y-1.5 pl-6;
+  }
+  .answer ul {
+    @apply list-disc;
+  }
+  .answer ol {
+    @apply list-decimal;
+  }
+  .answer h3 {
+    @apply font-semibold;
+  }
+  .answer pre {
+    @apply overflow-x-auto rounded-lg bg-sunken p-3 text-sm;
+  }
+  .answer :is(th, td) {
+    @apply border-b border-line py-1.5 pr-4 text-left align-top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

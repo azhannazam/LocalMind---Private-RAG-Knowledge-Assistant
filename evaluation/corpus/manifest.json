@@ -1,0 +1,346 @@
+{
+ "dataset": "northwind-harbour",
+ "version": "1.0",
+ "users": {
+  "eval_alice": "Alice (Finance)",
+  "eval_bob": "Bob (HR)",
+  "eval_carol": "Carol (Operations)"
+ },
+ "documents": [
+  {
+   "file": "Employee Handbook 2026.pdf",
+   "owner": "eval_alice",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Expense Reimbursement Policy 2026.docx",
+   "owner": "eval_alice",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Expense Reimbursement Policy 2024.docx",
+   "owner": "eval_alice",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Remote Work Policy 2026.docx",
+   "owner": "eval_bob",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Remote Work Policy 2023.docx",
+   "owner": "eval_bob",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Incident Response Plan.docx",
+   "owner": "eval_alice",
+   "visibility": "SHARED",
+   "shared_with": [
+    "eval_bob"
+   ]
+  },
+  {
+   "file": "Supplier Onboarding Guide.docx",
+   "owner": "eval_alice",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Executive Compensation Guidelines.docx",
+   "owner": "eval_bob",
+   "visibility": "PRIVATE",
+   "shared_with": []
+  },
+  {
+   "file": "Project Falcon Brief.docx",
+   "owner": "eval_alice",
+   "visibility": "PRIVATE",
+   "shared_with": []
+  },
+  {
+   "file": "Visitor Parking Notice.docx",
+   "owner": "eval_bob",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Approval Limits 2026.xlsx",
+   "owner": "eval_alice",
+   "visibility": "ALL",
+   "shared_with": []
+  },
+  {
+   "file": "Vendor List 2026.xlsx",
+   "owner": "eval_alice",
+   "visibility": "SHARED",
+   "shared_with": [
+    "eval_bob"
+   ]
+  }
+ ],
+ "handbook_pages": 110,
+ "handbook_sections": {
+  "1.1 How to use the handbook": [
+   2,
+   2
+  ],
+  "1.2 Order of precedence": [
+   2,
+   3
+  ],
+  "2.1 Petty cash": [
+   3,
+   5
+  ],
+  "2.2 Corporate credit cards": [
+   5,
+   7
+  ],
+  "2.3 Budget transfers": [
+   7,
+   9
+  ],
+  "2.4 Customer refunds": [
+   9,
+   11
+  ],
+  "2.5 Fixed asset register": [
+   11,
+   13
+  ],
+  "2.6 Foreign currency": [
+   13,
+   15
+  ],
+  "2.7 Month-end close": [
+   15,
+   17
+  ],
+  "2.8 Charitable donations": [
+   17,
+   19
+  ],
+  "2.9 Overview of responsibilities": [
+   19,
+   20
+  ],
+  "3.1 Purpose of the payments chapter": [
+   20,
+   20
+  ],
+  "3.2 Payment approval process": [
+   20,
+   20
+  ],
+  "3.3 Urgent payments": [
+   20,
+   20
+  ],
+  "3.4 Payment terms and early discounts": [
+   20,
+   20
+  ],
+  "3.5 Changes to supplier bank details": [
+   20,
+   21
+  ],
+  "3.6 Duplicate and incorrect payments": [
+   21,
+   22
+  ],
+  "4.1 Annual leave": [
+   22,
+   24
+  ],
+  "4.2 Sick leave": [
+   24,
+   26
+  ],
+  "4.3 Parental leave": [
+   26,
+   28
+  ],
+  "4.4 Recruitment": [
+   28,
+   30
+  ],
+  "4.5 Probation": [
+   30,
+   32
+  ],
+  "4.6 Performance reviews": [
+   32,
+   34
+  ],
+  "4.7 Training and certification": [
+   34,
+   36
+  ],
+  "4.8 Overtime": [
+   36,
+   38
+  ],
+  "4.9 Grievances": [
+   38,
+   40
+  ],
+  "4.10 Leaving the company": [
+   40,
+   42
+  ],
+  "4.11 Overview of responsibilities": [
+   42,
+   43
+  ],
+  "5.1 Passwords and sign-in": [
+   43,
+   45
+  ],
+  "5.2 Laptops and phones": [
+   45,
+   47
+  ],
+  "5.3 Software requests": [
+   47,
+   49
+  ],
+  "5.4 Data backup": [
+   49,
+   51
+  ],
+  "5.5 Remote access": [
+   51,
+   53
+  ],
+  "5.6 Email and messaging": [
+   53,
+   55
+  ],
+  "5.7 System changes": [
+   55,
+   57
+  ],
+  "5.8 Access reviews": [
+   57,
+   59
+  ],
+  "5.9 Data classification": [
+   59,
+   61
+  ],
+  "5.10 Overview of responsibilities": [
+   61,
+   62
+  ],
+  "6.1 Requests for quotation": [
+   62,
+   64
+  ],
+  "6.2 Tenders": [
+   64,
+   66
+  ],
+  "6.3 Single-source purchases": [
+   66,
+   68
+  ],
+  "6.4 Supplier performance": [
+   68,
+   70
+  ],
+  "6.5 Contract renewals": [
+   70,
+   72
+  ],
+  "6.6 Catering and events": [
+   72,
+   74
+  ],
+  "6.7 Company vehicles": [
+   74,
+   76
+  ],
+  "6.8 Sustainable purchasing": [
+   76,
+   78
+  ],
+  "6.9 Overview of responsibilities": [
+   78,
+   79
+  ],
+  "7.1 Building access": [
+   79,
+   81
+  ],
+  "7.2 Visitors": [
+   81,
+   83
+  ],
+  "7.3 Fire safety": [
+   83,
+   85
+  ],
+  "7.4 First aid": [
+   85,
+   87
+  ],
+  "7.5 Meeting rooms": [
+   87,
+   89
+  ],
+  "7.6 Deliveries and mail": [
+   89,
+   91
+  ],
+  "7.7 Hazardous materials": [
+   91,
+   93
+  ],
+  "7.8 Energy use": [
+   93,
+   95
+  ],
+  "7.9 Overview of responsibilities": [
+   95,
+   96
+  ],
+  "8.1 Gifts and hospitality": [
+   96,
+   98
+  ],
+  "8.2 Conflicts of interest": [
+   98,
+   100
+  ],
+  "8.3 Whistleblowing": [
+   100,
+   102
+  ],
+  "8.4 Personal data requests": [
+   102,
+   104
+  ],
+  "8.5 Document retention": [
+   104,
+   106
+  ],
+  "8.6 Contract signature": [
+   106,
+   108
+  ],
+  "8.7 Media enquiries": [
+   108,
+   110
+  ],
+  "8.8 Overview of responsibilities": [
+   110,
+   110
+  ]
+ }
+}

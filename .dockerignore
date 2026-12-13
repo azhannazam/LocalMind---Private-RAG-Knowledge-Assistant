@@ -1,0 +1,18 @@
+# Only what the images need. Documents, secrets and the environment file never enter an image.
+*
+!backend/pyproject.toml
+!backend/alembic.ini
+!backend/alembic
+!backend/app
+!frontend
+!scripts
+!sample-data
+!evaluation
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.env*
+frontend/src/test
+**/*.test.ts
+**/*.test.tsx

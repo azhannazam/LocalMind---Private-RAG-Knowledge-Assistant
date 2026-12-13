@@ -1,0 +1,48 @@
+# docker compose up --build -d     →  http://localhost:3000
+# Ollama runs on the computer itself, not in a container.
+name: localmind
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    # Linux: the owner of ./data. Docker Desktop on Windows and macOS ignores it.
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    # Not published: only the frontend container reaches it.
+    expose:
+      - "8000"
+    logging: *logging
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "${HOST:-127.0.0.1}:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

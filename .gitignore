@@ -1,0 +1,29 @@
+# Runtime data and secrets
+/data/*
+!/data/.gitkeep
+/data-*/
+.env
+.env.*
+!.env.example
+*.key
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
