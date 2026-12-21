@@ -240,7 +240,7 @@ Open by specification: the metrics in the README (Phase 6), CI on GitHub (needs 
 | 6.1 | Scripts: first administrator, demo data, readiness check | 14, 15 | COMPLETED | `scripts/create_admin.py`, `seed_demo.py`, `check_env.py` | `integration/test_scripts.py`; used for the acceptance run |
 | 6.2 | End-to-end tests, desktop and phone size | 13.1, AC-16 | COMPLETED | `tests/e2e/` | 9 of 9 passed |
 | 6.3 | Docker images and Compose | 15.3, AC-20 | COMPLETED on Windows | `backend/Dockerfile`, `frontend/Dockerfile`, `nginx.conf`, `security-headers.conf`, `docker-compose.yml` | built and used with the real models, see "Docker run" |
-| 6.4 | CI: lint, types, tests, E2E, Docker, secret scan | AC-21 | BLOCKED | `.github/workflows/ci.yml` | written, **never run**: needs a push to GitHub |
+| 6.4 | CI: lint, types, tests, E2E, Docker, secret scan | AC-21 | COMPLETED | `.github/workflows/ci.yml` | all six jobs passed on 2026-12-21, see below |
 | 6.5 | Notice when Ollama or a model is missing; real upload limit | AC-18 | COMPLETED | `AppShell.tsx`, `useHealth.ts`, `UploadDropzone.tsx` | `App.test.tsx` |
 | 6.6 | Acceptance with the real models on a new installation | 13.5, 17 | COMPLETED | | see below |
 | 6.7 | Documents, screenshots, demo | 14.1, AC-23 to AC-26 | COMPLETED | `README.md`, `docs/` | links checked |
@@ -258,11 +258,9 @@ Open by specification: the metrics in the README (Phase 6), CI on GitHub (needs 
 
 | Met and tested | Open |
 |---|---|
-| AC-1 to AC-13, AC-15, AC-17, AC-18, AC-22 to AC-26 | AC-14: tested with every other connection blocked, not with the network really disconnected |
+| AC-1 to AC-13, AC-15, AC-17, AC-18, AC-21 to AC-27 | AC-14: tested with every other connection blocked, not with the network really disconnected |
 | | AC-16: tested in an emulated phone browser, not on a phone |
 | AC-20: built and run with Docker Desktop on Windows, from empty data to a cited answer | not tried on another computer, nor on Linux or macOS |
-| | AC-21: GitHub Actions never run |
-| | AC-27: the files hold only invented documents and no known secret; the history can be checked only once there is one |
 
 AC-13 is met with labels from an AI assistant; a person still has to review them.
 
@@ -344,5 +342,9 @@ asks for `tokenizers>=0.21,<1` (0.23.3 was installed). CI would have failed in t
 **Automated results after the change:** backend 551 passed (run in two halves, 161 and 390); frontend 60 passed; E2E 9 passed; mypy,
 ruff, ESLint and `tsc` clean. Not repeated here: Docker, questions to the real models, the evaluation, a separate QA pass.
 
-**Left for the release:** push and see CI pass, try a physical phone and a disconnected network,
+**First run of GitHub Actions (2026-12-21, commit `9b90447`): all six jobs passed.** Backend 551 passed on Python 3.11 and on 3.12, 96 %
+coverage (`access/control.py` 100 %); frontend 60; E2E 9; both images were built on Linux and started healthy without Ollama;
+gitleaks found no secret in the 2 commits. GitHub warns that the `v4`/`v5` actions still target Node.js 20.
+
+**Left for the release:** try a physical phone and a disconnected network,
 have a person review the 40 judge labels, then tag v1.0.0.

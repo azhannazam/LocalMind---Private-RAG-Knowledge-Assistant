@@ -257,7 +257,7 @@ What went wrong, how it was measured, and search settings compared: [docs/evalua
   were not tried with a real model.
 - A rebuild of the index keeps four files open until the next restart.
 
-**Not tested yet:** Docker on Linux and macOS, GitHub Actions, a physical phone, browsers other than Chromium, screen
+**Not tested yet:** Docker on macOS, Docker on Linux with real models, a physical phone, browsers other than Chromium, screen
 readers, and a computer with its network cable pulled.
 
 **Next:** a review of the judge's 40 test cases by a person, a relevance check that declines fewer good questions,
