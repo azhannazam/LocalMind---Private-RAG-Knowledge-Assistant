@@ -335,5 +335,14 @@ than 25 repetitions and in every full run; the cause was not found.
 `test_stopping_closes_the_index_files` failed in one full run on a busy computer, because Windows still held a file that had just been
 written. It now tries again for a few seconds, and it still fails when the index files are deliberately left open.
 
+### Second computer (2026-12-21, Windows 11, Python 3.12.10, Node.js 24.22.3)
+
+A fresh installation got `tokenizers` 1.0.0, which has no `Tokenizer.encode` any more. The application imports this package but had
+never declared it; it only came with ChromaDB. `mypy` reported it and `test_local_tokenizer_file` failed. `backend/pyproject.toml` now
+asks for `tokenizers>=0.21,<1` (0.23.3 was installed). CI would have failed in the same way.
+
+**Automated results after the change:** backend 551 passed (run in two halves, 161 and 390); frontend 60 passed; E2E 9 passed; mypy,
+ruff, ESLint and `tsc` clean. Not repeated here: Docker, questions to the real models, the evaluation, a separate QA pass.
+
 **Left for the release:** push and see CI pass, try a physical phone and a disconnected network,
 have a person review the 40 judge labels, then tag v1.0.0.
