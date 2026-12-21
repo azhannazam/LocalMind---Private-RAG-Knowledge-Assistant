@@ -258,8 +258,7 @@ Open by specification: the metrics in the README (Phase 6), CI on GitHub (needs 
 
 | Met and tested | Open |
 |---|---|
-| AC-1 to AC-13, AC-15, AC-17, AC-18, AC-21 to AC-27 | AC-14: tested with every other connection blocked, not with the network really disconnected |
-| | AC-16: tested in an emulated phone browser, not on a phone |
+| AC-1 to AC-15, AC-17, AC-18, AC-21 to AC-27 | AC-16: tested in an emulated phone browser, not on a phone |
 | AC-20: built and run with Docker Desktop on Windows, from empty data to a cited answer | not tried on another computer, nor on Linux or macOS |
 
 AC-13 is met with labels from an AI assistant; a person still has to review them.
@@ -346,5 +345,13 @@ ruff, ESLint and `tsc` clean. Not repeated here: Docker, questions to the real m
 coverage (`access/control.py` 100 %); frontend 60; E2E 9; both images were built on Linux and started healthy without Ollama;
 gitleaks found no secret in the 2 commits. GitHub warns that the `v4`/`v5` actions still target Node.js 20.
 
-**Left for the release:** try a physical phone and a disconnected network,
+**Network really disconnected (2026-12-21, by the owner, Windows without Docker, `qwen2.5:7b`, NVIDIA RTX 3070 Ti 8 GB): passed.**
+Windows logged no network from 08:55:29 to 09:00:07 UTC, and `example.com` did not load. In that time:
+
+- `Employee Handbook 2026.pdf` was uploaded at 08:56:49 and ready after 41 s, with 221 passages.
+- "On which days does Treasury send out approved payments?": Tuesdays and Thursdays at 14:00, grounded, p. 20 § 3.2, and the source opened
+  at the right sentence. First word after 20 s, of which 12 s for the search; complete after 21 s.
+- "Who won the football match yesterday?": declined after 2.5 s because no passage was relevant.
+
+**Left for the release:** try a physical phone,
 have a person review the 40 judge labels, then tag v1.0.0.
