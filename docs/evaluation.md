@@ -32,28 +32,28 @@ passages of 400 tokens, search by vectors and keywords, no re-ranker. Dataset `1
 | Hallucination rate | 8.6 % (5 of 58 answers) |
 | Citation precision | 74.0 % (71 of 96 citations) |
 
-### The judge agrees poorly with a second opinion
+### The judge often disagrees with a person
 
-40 of the judge's decisions were drawn, half of them rejections, and labelled again without knowledge of its
-verdicts. **The labels come from an AI assistant (Claude), not from a person.** They still need a human review:
-`label_claims.py label --name "Your name" --review`.
+40 of the judge's decisions were drawn, half of them rejections, and labelled again without showing its verdicts.
+An AI assistant (Claude) labelled them first. On 2026-12-21 the owner of the project decided all 40 again and came to another
+result than the assistant in 4 of them. The table compares the judge with the owner.
 
 | | |
 |---|---|
-| Same verdict | 27 of 40 (67.5 %) |
-| Same verdict, weighted to the whole run | 73.1 % |
-| Cohen's kappa | 0.35 (0 is chance, 1 is full agreement) |
-| Judge rejected, second opinion accepted | 10 |
-| Judge accepted, second opinion rejected | 3 |
+| Same verdict | 29 of 40 (72.5 %) |
+| Same verdict, weighted to the whole run | 74.9 % |
+| Cohen's kappa | 0.45 (0 is chance, 1 is full agreement) |
+| Judge rejected, person accepted | 7 |
+| Judge accepted, person rejected | 4 |
 
-The 40 decisions are not 40 separate cases. The 13 disagreements concern 10 statements from 7 answers.
+The 40 decisions are not 40 separate cases. The 11 disagreements concern 8 statements from 7 answers. One person
+labelled them; how far two people would agree was not measured.
 
-The errors go in both directions. In 8 of the 10 wrong rejections the judge gave no quote, or one that differs from
-the source, for example "Phones are replaced every 3 years." for a longer sentence. The rule that a quote must match
-word for word is strict on purpose. It also rejects true statements that something is *not* mentioned, because
-there is nothing to quote. More serious are the 3 wrong approvals: one of them is the wrong answer about the
-Marketing director below. So the three values above are rough indications only. Rely on correctness, citation
-recall, abstention and leaks instead.
+The errors go in both directions. In 6 of the 7 wrong rejections the judge gave no quote, or one that differs from
+the source. The rule that a quote must match word for word is strict on purpose. It also rejects true statements that
+something is *not* mentioned, because there is nothing to quote: 4 of the 7 are of this kind. More serious are the 4 wrong
+approvals: one of them is the wrong answer about the Marketing director below. So the three values above are rough
+indications only. Rely on correctness, citation recall, abstention and leaks instead.
 
 ### What went wrong
 
@@ -173,7 +173,7 @@ source word for word, the claim counts as unsupported.
 - **Few questions.** There are 59 answerable questions, so one question is worth 1.7 points. Differences of one or
   two questions between two runs do not show that one is better.
 - **The judge is a small model**, and in the main run the same one that wrote the answers. It may overlook its own
-  mistakes. A second opinion often disagreed with it, see above.
+  mistakes. A person often disagreed with it, see above.
 - **Correctness looks for facts, not for meaning.** "Yes, 120 days" and "No, 120 days" score the same. In the main run this hid one wrong answer, `ans-26`.
 - **Very short answers** such as "35." contain no claim and cannot count as a hallucination. Their number is stored
   with each run as `answers_without_claims`.

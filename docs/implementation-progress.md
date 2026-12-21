@@ -140,7 +140,7 @@ in the first line of a passage) was fixed afterwards.
 | 5.3 | Evaluation API, background job and pages | 7.2, 8.2 | COMPLETED | `api/v1/evaluation.py`, `jobs/evaluation.py`, `EvaluationPage.tsx`, `EvaluationRunPage.tsx` | `api/test_admin.py`, `EvaluationPage.test.tsx` |
 | 5.4 | Search experiments: vector only or hybrid; 250, 400 or 600 tokens | 13.6 | COMPLETED | `evaluation/results/` | real runs, repeated with the final code on 2026-12-13 |
 | 5.5 | Full run with the real model | 13.6 | COMPLETED | `evaluation/results/`, `docs/evaluation.md` | real run: 54 of 59 answers counted as correct (53 when read), 24 of 25 declined as expected, no leak |
-| 5.6 | Check of the judge on 40 judgements | 13.6 | LABELLED BY AN AI ASSISTANT; the specification asks for a person, so a review by the owner is open | `evaluation/label_claims.py`, `human_labels.jsonl` | `evaluation/test_labels.py`; agreement is poor: 67.5 %, kappa 0.35 |
+| 5.6 | Check of the judge on 40 judgements | 13.6 | COMPLETED, labelled again by the owner on 2026-12-21 | `evaluation/label_claims.py`, `human_labels.jsonl` | `evaluation/test_labels.py`; agreement with the owner: 72.5 %, kappa 0.45 |
 | 5.7 | Experiments re-ranker on/off and a second answer model | 13.6 | COMPLETED | `rag/rerank.py` | real runs; `integration/test_retrieval.py` with a fake re-ranker |
 | 5.8 | Index check, repair and rebuild; change of the embedding model | 9.9, E9, E20 | COMPLETED | `index/reconcile.py`, `jobs/reindex.py`, `embedding/active.py`, `IndexPanel.tsx`, `scripts/reindex.py` | `integration/test_index.py`; script run on a damaged copy (40 of 276 vectors removed, all restored) |
 | 5.9 | Settings, users and audit log for administrators | 7.2, 8.2 | COMPLETED | `api/v1/admin.py`, `components/admin/` | `api/test_admin.py`, `AdminPage.test.tsx` |
@@ -259,9 +259,9 @@ Open by specification: the metrics in the README (Phase 6), CI on GitHub (needs 
 | Met and tested | Open |
 |---|---|
 | AC-1 to AC-18, AC-21 to AC-27 | |
-| AC-20: built and run with Docker Desktop on Windows, from empty data to a cited answer | not tried on another computer, nor on Linux or macOS |
+| AC-20: built and run with Docker Desktop on Windows, from empty data to a cited answer | CI builds and starts it on a new Linux machine, but without Ollama; with the models it was tried on one Windows computer only |
 
-AC-13 is met with labels from an AI assistant; a person still has to review them.
+AC-13: the owner labelled the 40 judgements again on 2026-12-21. The specification has no AC-19.
 
 **QA, first pass:** no blocker and no access leak; the numbers of the README match the stored runs. Five major findings,
 all changed:
@@ -363,4 +363,7 @@ the backend could not be reached directly, and documents answered 401 without a 
 - The owner opened Evaluation and all sections of Admin and reported that every page was fine. Widths down to 360 pixels were tested
   in the emulated browser only.
 
-**Left for the release:** have a person review the 40 judge labels, then tag v1.0.0.
+**Labels of the judge (2026-12-21): decided again by the owner.** The judge agrees with the owner in 29 of 40 cases (72.5 %, weighted 74.9 %,
+kappa 0.45). With the earlier labels of the AI assistant it was 67.5 %, 73.1 % and 0.35; 4 labels changed.
+
+**Release:** the tag `v1.0.0` marks the released commit. It is set only after GitHub Actions passed for that commit.

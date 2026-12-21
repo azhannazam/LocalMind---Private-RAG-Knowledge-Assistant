@@ -225,15 +225,16 @@ document the person may not read. The numbers come from [stored runs](evaluation
 Dataset `1.0+94fb599c`, finished on 2026-12-13. Embeddings: `nomic-embed-text`. Intel Core i7-1265U, 32 GB memory, no graphics
 card, Windows 11.
 
-**\* Treat these three as rough.** `qwen2.5:7b` decided them as judge, and it agreed with a second opinion in only
-67.5 % of 40 cases (Cohen's kappa 0.35). That second opinion came from an AI assistant and still has to be
-reviewed by a person.
+**\* Treat these three as rough.** `qwen2.5:7b` decided them as judge, and it agreed with a person in only
+72.5 % of 40 cases (Cohen's kappa 0.45).
 
 **Reading a document.** A PDF of 110 pages was ready after **69 seconds** on the same laptop (221 passages), measured once
 in the running application.
 
 **Speed.** The target of 15 seconds to the first word is missed clearly on this laptop. The demo is quicker because the
-same question had been asked before and Ollama reuses that work. No computer with a graphics card was tested.
+same question had been asked before and Ollama reuses that work. The evaluation was not repeated on a computer with a
+graphics card. In single questions on an NVIDIA RTX 3070 Ti (8 GB), the first word came after 20 seconds while the model was being
+loaded, and after 1 second once it was.
 
 What went wrong, how it was measured, and search settings compared: [docs/evaluation.md](docs/evaluation.md).
 
@@ -260,7 +261,7 @@ What went wrong, how it was measured, and search settings compared: [docs/evalua
 **Not tested yet:** Docker on macOS, Docker on Linux with real models, desktop browsers other than Chromium, Android
 phones, and screen readers.
 
-**Next:** a review of the judge's 40 test cases by a person, a relevance check that declines fewer good questions,
+**Next:** a relevance check that declines fewer good questions,
 HTTPS in the home network, and calculations over spreadsheets.
 
 ## License
