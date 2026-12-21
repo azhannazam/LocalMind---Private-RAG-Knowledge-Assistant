@@ -117,7 +117,7 @@ You need about 12 GB of disk space and 16 GB of memory, or 8 GB with the small m
 2. Get the code and create the configuration:
 
    ```bash
-   git clone https://github.com/<your-username>/localmind.git
+   git clone https://github.com/azhannazam/LocalMind---Private-RAG-Knowledge-Assistant.git localmind
    cd localmind
    cp .env.example .env
    ```
