@@ -258,7 +258,7 @@ Open by specification: the metrics in the README (Phase 6), CI on GitHub (needs 
 
 | Met and tested | Open |
 |---|---|
-| AC-1 to AC-15, AC-17, AC-18, AC-21 to AC-27 | AC-16: tested in an emulated phone browser, not on a phone |
+| AC-1 to AC-18, AC-21 to AC-27 | |
 | AC-20: built and run with Docker Desktop on Windows, from empty data to a cited answer | not tried on another computer, nor on Linux or macOS |
 
 AC-13 is met with labels from an AI assistant; a person still has to review them.
@@ -353,5 +353,14 @@ Windows logged no network from 08:55:29 to 09:00:07 UTC, and `example.com` did n
   at the right sentence. First word after 20 s, of which 12 s for the search; complete after 21 s.
 - "Who won the football match yesterday?": declined after 2.5 s because no passage was relevant.
 
-**Left for the release:** try a physical phone,
-have a person review the 40 judge labels, then tag v1.0.0.
+**Real phone (2026-12-21, by the owner, iPhone 16 Pro Max with Chrome, same Wi-Fi): passed.** Only port 3000 was open to the network;
+the backend could not be reached directly, and documents answered 401 without a sign-in.
+
+- A PDF uploaded during the phone session was ready after 5 s.
+- "How many approvals does a supplier payment need?": two, p. 20 § 3.2, complete after 1.9 s. The source opened from the bottom at the
+  right passage. The model cited only its last sentence, so the page said "3 of 4 statements without a source", as designed.
+- Sharing was changed to "Everyone" and back; the audit log has both entries.
+- The owner opened Evaluation and all sections of Admin and reported that every page was fine. Widths down to 360 pixels were tested
+  in the emulated browser only.
+
+**Left for the release:** have a person review the 40 judge labels, then tag v1.0.0.

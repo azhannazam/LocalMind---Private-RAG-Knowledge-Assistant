@@ -12,7 +12,7 @@ Still open before the release v1.0.0:
 
 1. **Done on 2026-12-21:** the code is on GitHub (`origin`, private) and GitHub Actions passed at the first run (AC-21, AC-27).
    After every push, check that `.github/workflows/ci.yml` still passes.
-2. **Real phone** on the same Wi-Fi, with `docs/phone-access.md` (AC-16). Needs the owner.
+2. **Done on 2026-12-21:** the owner used every page on an iPhone 16 Pro Max on the same Wi-Fi (AC-16).
 3. **Done on 2026-12-21:** the owner used it with the network really disconnected, from upload to cited answer (AC-14).
 4. **A person reviews the 40 labels** of the evaluation judge. From `backend`, with the virtual environment active:
    `python ../evaluation/label_claims.py label --name "Your name" --review` (AC-13).

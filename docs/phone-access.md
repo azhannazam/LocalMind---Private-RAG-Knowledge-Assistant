@@ -51,4 +51,5 @@ Create the administrator account on the computer **before** step 1. Until it exi
 ## What was tested
 
 All pages were tested in an emulated phone browser at 390 and 360 pixels: upload, ask, read a source, share, with
-no sideways scrolling. A physical phone on a Wi-Fi has not been tested yet.
+no sideways scrolling. On 2026-12-21 the same was done on an iPhone 16 Pro Max with Chrome, on the same Wi-Fi as a Windows computer
+without Docker. Android phones have not been tested.
